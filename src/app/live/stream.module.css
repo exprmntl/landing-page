@@ -6,20 +6,20 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: clamp(80px, 9vw, 110px);
-  border-bottom: 1px solid var(--border);
+  min-height: 56px;
 }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 7px;
+  min-height: 44px;
   color: var(--foreground);
   text-decoration: none;
 }
 .brand:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
-.brand svg { width: 45px; height: 45px; }
+.brand svg { width: 32px; height: 32px; }
 .brand span {
-  font-size: 22px;
+  font-size: 17px;
   font-weight: 500;
   line-height: .96;
   letter-spacing: var(--brand-wordmark-tracking);
@@ -44,7 +44,7 @@
 .player {
   width: 100%;
   max-width: 1440px;
-  margin: clamp(30px, 5vw, 76px) auto 0;
+  margin: clamp(12px, 2vw, 24px) auto 0;
 }
 .player h1 {
   margin: 0 0 clamp(24px, 3vw, 40px);
@@ -68,7 +68,5 @@
 .placeholder p { margin: 0; font-size: clamp(22px, 2.5vw, 34px); letter-spacing: var(--brand-display-tracking); }
 .placeholder small { display: block; margin-top: 6px; color: var(--muted-foreground); font-size: 14px; }
 @media (max-width: 560px) {
-  .brand svg { width: 36px; height: 36px; }
-  .brand span { font-size: 19px; }
   .screen { height: clamp(300px, 62svh, 680px); }
 }
