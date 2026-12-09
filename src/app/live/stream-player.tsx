@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { Outlier } from "@/components/brand/Outlier";
+import { VideoOff } from "lucide-react";
 import { Room, RoomEvent, Track } from "livekit-client";
 import styles from "./stream.module.css";
 
@@ -93,17 +95,26 @@ export function StreamPlayer() {
     };
   }, []);
 
-  return <main className={styles.page}>
-    <Link className={styles.brand} href="/">Experimental Software</Link>
-    <section className={styles.player} aria-labelledby="stream-title">
-      <header><h1 id="stream-title">Glasses stream</h1>
-        <span className={styles.status} data-live={state === "Live"} role="status">{state}</span>
-      </header>
-      <div className={styles.screen}>
+  return <div className={styles.page}>
+    <header className={styles.header}>
+      <Link className={styles.brand} href="/" aria-label="Experimental Software home">
+        <Outlier /><span>experimental<br />software</span>
+      </Link>
+      <span className={styles.status} data-live={state === "Live"} role="status">
+        {state === "Offline" ? "Off air" : state === "Live" ? "On air" : state}
+      </span>
+    </header>
+    <main className={styles.player}>
+      <h1>Live from my glasses.</h1>
+      <div className={styles.screen} data-live={state === "Live"}>
         <video ref={videoRef} autoPlay muted playsInline hidden aria-label="Live view from Alexander’s glasses" />
-        {state !== "Live" && <p>{state === "Offline" ? "Alexander’s glasses are offline."
-          : state === "Reconnecting" ? "Reconnecting to the stream…" : "Connecting to the stream…"}</p>}
+        {state !== "Live" && <div className={styles.placeholder}>
+          {state === "Offline" && <VideoOff size={26} strokeWidth={1.3} aria-hidden="true" />}
+          <p>{state === "Offline" ? "The camera is off."
+            : state === "Reconnecting" ? "Reconnecting…" : "Connecting…"}</p>
+          {state === "Offline" && <small>Video will appear here when Alexander goes live.</small>}
+        </div>}
       </div>
-    </section>
-  </main>;
+    </main>
+  </div>;
 }
