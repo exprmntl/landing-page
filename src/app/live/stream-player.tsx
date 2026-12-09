@@ -95,26 +95,22 @@ export function StreamPlayer() {
     };
   }, []);
 
-  return <div className={styles.page}>
-    <header className={styles.header}>
-      <Link className={styles.brand} href="/" aria-label="Experimental Software home">
-        <Outlier /><span>experimental<br />software</span>
-      </Link>
-      <span className={styles.status} data-live={state === "Live"} role="status">
-        {state === "Offline" ? "Off air" : state === "Live" ? "On air" : state}
-      </span>
-    </header>
-    <main className={styles.player}>
-      <h1>Live from my glasses.</h1>
-      <div className={styles.screen} data-live={state === "Live"}>
-        <video ref={videoRef} autoPlay muted playsInline hidden aria-label="Live view from Alexander’s glasses" />
-        {state !== "Live" && <div className={styles.placeholder}>
-          {state === "Offline" && <VideoOff size={26} strokeWidth={1.3} aria-hidden="true" />}
-          <p>{state === "Offline" ? "Alexander is off air."
-            : state === "Reconnecting" ? "Reconnecting…" : "Connecting…"}</p>
-          {state === "Offline" && <small>Video will appear here when the next broadcast starts.</small>}
-        </div>}
-      </div>
-    </main>
-  </div>;
+  return <main className={styles.page}>
+    <Link className={styles.brand} href="/" aria-label="Experimental Software home">
+      <Outlier /><span>experimental<br />software</span>
+    </Link>
+    <h1 className={styles.headline}>Live from <span>my glasses.</span></h1>
+    <span className={styles.status} data-live={state === "Live"} role="status">
+      {state === "Offline" ? "Off air" : state === "Live" ? "On air" : state}
+    </span>
+    <div className={styles.screen} data-live={state === "Live"}>
+      <video ref={videoRef} autoPlay muted playsInline hidden aria-label="Live view from Alexander’s glasses" />
+      {state !== "Live" && <div className={styles.placeholder}>
+        {state === "Offline" && <VideoOff size={26} strokeWidth={1.3} aria-hidden="true" />}
+        <p>{state === "Offline" ? "Alexander is off air."
+          : state === "Reconnecting" ? "Reconnecting…" : "Connecting…"}</p>
+        {state === "Offline" && <small>Video will appear here when the next broadcast starts.</small>}
+      </div>}
+    </div>
+  </main>;
 }
