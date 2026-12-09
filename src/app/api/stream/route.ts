@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { AccessToken, RoomServiceClient, TrackSource, TrackType } from "livekit-server-sdk";
+import { AccessToken, RoomServiceClient, ServerError, TrackSource, TrackType } from "livekit-server-sdk";
 
 export const dynamic = "force-dynamic";
 const headers = { "Cache-Control": "private, no-store", "Referrer-Policy": "no-referrer" };
@@ -19,7 +19,11 @@ export async function POST() {
       if (!/^set-relay-public-[a-f0-9]{32}$/.test(room.name)) continue;
       const { expiresAt } = JSON.parse(room.metadata || "{}");
       if (!Number.isSafeInteger(expiresAt) || expiresAt <= Date.now()) continue;
-      const participants = await service.listParticipants(room.name);
+      // Cloud can briefly list a room that the mini has already closed.
+      const participants = await service.listParticipants(room.name).catch(error => {
+        if (error instanceof ServerError && (error.code === "not_found" || error.status === 404)) return [];
+        throw error;
+      });
       if (!participants.some(p => p.identity === "set-relay-camera" && p.tracks.some(t =>
         t.type === TrackType.VIDEO && t.source === TrackSource.CAMERA && !t.muted))) continue;
       const token = new AccessToken(key, secret, { identity: "viewer-" + randomUUID(), ttl: 30 });

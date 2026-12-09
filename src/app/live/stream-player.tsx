@@ -110,9 +110,9 @@ export function StreamPlayer() {
         <video ref={videoRef} autoPlay muted playsInline hidden aria-label="Live view from Alexander’s glasses" />
         {state !== "Live" && <div className={styles.placeholder}>
           {state === "Offline" && <VideoOff size={26} strokeWidth={1.3} aria-hidden="true" />}
-          <p>{state === "Offline" ? "The camera is off."
+          <p>{state === "Offline" ? "Alexander is off air."
             : state === "Reconnecting" ? "Reconnecting…" : "Connecting…"}</p>
-          {state === "Offline" && <small>Video will appear here when Alexander goes live.</small>}
+          {state === "Offline" && <small>Video will appear here when the next broadcast starts.</small>}
         </div>}
       </div>
     </main>
