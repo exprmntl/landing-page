@@ -33,6 +33,8 @@
     "@uiw/codemirror-theme-vscode": "^4.25.9",
     "class-variance-authority": "^0.7.1",
     "clsx": "latest",
+    "livekit-client": "^2.26.3",
+    "livekit-server-sdk": "^2.20.2",
     "lucide-react": "latest",
     "next": "latest",
     "posthog-js": "^1.376.0",
